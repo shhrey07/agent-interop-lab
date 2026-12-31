@@ -95,7 +95,7 @@ async def run_scenario(
             except TimeoutError:
                 results.append(
                     StepResult(
-                        index=len(scenario.steps),
+                        index=len(scenario.steps) + 1,
                         operation="close",
                         status="failed",
                         error_category="timeout",
@@ -105,7 +105,7 @@ async def run_scenario(
             except Exception as exc:  # Adapter boundary: normalize SDK shutdown errors.
                 results.append(
                     StepResult(
-                        index=len(scenario.steps),
+                        index=len(scenario.steps) + 1,
                         operation="close",
                         status="failed",
                         error_category="transport",
@@ -124,7 +124,10 @@ async def run_scenario(
                     )
                 )
 
-    status = "passed" if all(result.status == "passed" for result in results) else "failed"
+    if not results:
+        status = "failed"
+    else:
+        status = "passed" if all(result.status == "passed" for result in results) else "failed"
     return RunReport(
         scenario=scenario.name,
         protocol=scenario.protocol,

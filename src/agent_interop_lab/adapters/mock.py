@@ -15,7 +15,14 @@ class MockAdapter:
         tools = payload.get("tools")
         if not isinstance(tools, list):
             raise TypeError("fixture must contain a 'tools' array")
-        self._tools: list[dict[str, Any]] = tools
+        validated_tools: list[dict[str, Any]] = []
+        for index, tool in enumerate(tools):
+            if not isinstance(tool, dict):
+                raise TypeError(f"fixture tools[{index}] must be an object")
+            if "name" not in tool or not isinstance(tool["name"], str):
+                raise TypeError(f"fixture tools[{index}] must have a string 'name'")
+            validated_tools.append(tool)
+        self._tools = validated_tools
 
     async def connect(self) -> None:
         return None

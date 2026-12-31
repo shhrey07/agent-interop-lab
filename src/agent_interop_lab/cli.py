@@ -44,7 +44,7 @@ def run(
             adapter = MockAdapter(target)
             input_hashes["target_fixture"] = sha256_file(target)
         else:
-            if not server_command or target is not None:
+            if not server_command or not server_command.strip() or target is not None:
                 raise ValueError("MCP scenarios require --server-command and do not accept --target")
             from .adapters.mcp_stdio import McpStdioAdapter
 
