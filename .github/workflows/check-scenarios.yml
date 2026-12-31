@@ -1,0 +1,58 @@
+name: Check Scenarios
+
+on:
+  pull_request:
+    paths:
+      - 'examples/scenarios/**'
+      - 'tests/test_scenarios.py'
+      - 'src/agent_interop_lab/models.py'
+      - '.github/workflows/check-scenarios.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'examples/scenarios/**'
+      - 'tests/test_scenarios.py'
+      - 'src/agent_interop_lab/models.py'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-scenarios:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Validate scenario JSON schemas
+        run: |
+          python -c "
+import json
+from pathlib import Path
+from agent_interop_lab.models import Scenario
+
+scenarios_dir = Path('examples/scenarios')
+for scenario_file in scenarios_dir.glob('*.json'):
+    print(f'Validating {scenario_file}...')
+    with open(scenario_file) as f:
+        data = json.load(f)
+    try:
+        Scenario(**data)
+        print(f'  ✓ Valid')
+    except Exception as e:
+        print(f'  ✗ Invalid: {e}')
+        raise
+
+print('All scenarios valid!')
+"
+      - name: Run scenario tests
+        run: |
+          pytest tests/test_scenarios.py -v --tb=short

@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "mock_tool_1",
+      "description": "First mock tool",
+      "inputSchema": {"type": "object", "properties": {}},
+      "outputSchema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "mock_tool_2",
+      "description": "Second mock tool",
+      "inputSchema": {"type": "object", "properties": {}},
+      "outputSchema": {"type": "object", "properties": {}}
+    }
+  ]
+}
