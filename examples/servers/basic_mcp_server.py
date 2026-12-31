@@ -1,5 +1,3 @@
-import asyncio
-
 from mcp.server import MCPServer
 
 server = MCPServer("Agent Interop Lab Example")
@@ -17,9 +15,5 @@ def get_status() -> dict[str, str]:
     return {"status": "ok"}
 
 
-async def main() -> None:
-    await server.run(transport="stdio")
-
-
 if __name__ == "__main__":
-    asyncio.run(main())
+    server.run(transport="stdio")

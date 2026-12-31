@@ -4,6 +4,7 @@ import asyncio
 import json
 import platform
 from pathlib import Path
+
 import typer
 
 from .adapters.mock import MockAdapter

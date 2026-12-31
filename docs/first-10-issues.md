@@ -12,10 +12,10 @@ These are implementation-ready issue drafts. Each change should include focused 
    - Keep digests stable across platforms and JSON formatting changes only when the bytes themselves are unchanged.
    - Acceptance: deterministic unit tests and a documented report example.
 
-3. **[P0] Add MCP stdio adapter regression coverage** (`mcp`)
-   - The read-only client adapter now uses the pinned official Python SDK and explicit lifecycle.
-   - Add a local in-process fixture server integration test for discovery, empty results, malformed responses, and shutdown.
-   - Acceptance: the test suite exercises a real SDK client/server exchange without network access.
+3. **[P0] Expand MCP stdio adapter regression coverage** (`mcp`)
+   - A real SDK client/server discovery test now covers the local stdio happy path.
+   - Add empty-result, malformed-response, timeout, and shutdown-failure cases.
+   - Acceptance: the test suite covers typed failure reports and cleanup without network access.
 
 4. **[P0] Define normalized tool metadata** (`mcp`, `architecture`)
    - Preserve name, description, input schema, annotations, and unknown extension fields.

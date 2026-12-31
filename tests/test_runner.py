@@ -1,5 +1,6 @@
-from pathlib import Path
 import asyncio
+from pathlib import Path
+
 from agent_interop_lab.adapters.mock import MockAdapter
 from agent_interop_lab.models import Scenario
 from agent_interop_lab.runner import run_scenario

@@ -27,7 +27,7 @@ async def run_scenario(
                 message="adapter connection timed out",
             )
         )
-    except Exception as exc:
+    except Exception as exc:  # Adapter boundary: normalize SDK errors.
         results.append(
             StepResult(
                 index=0,
@@ -56,7 +56,7 @@ async def run_scenario(
                         )
                     )
                     break
-                except Exception as exc:
+                except Exception as exc:  # Adapter boundary: normalize SDK errors.
                     results.append(
                         StepResult(
                             index=index,
@@ -101,7 +101,7 @@ async def run_scenario(
                         message="adapter shutdown timed out",
                     )
                 )
-            except Exception as exc:
+            except Exception as exc:  # Adapter boundary: normalize SDK shutdown errors.
                 results.append(
                     StepResult(
                         index=len(scenario.steps),

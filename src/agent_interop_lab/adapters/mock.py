@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import json
 from pathlib import Path
 from typing import Any
+
 
 class MockAdapter:
     """Deterministic local adapter for runner development."""
@@ -12,7 +14,7 @@ class MockAdapter:
         payload = json.loads(fixture_path.read_text(encoding="utf-8"))
         tools = payload.get("tools")
         if not isinstance(tools, list):
-            raise ValueError("fixture must contain a 'tools' array")
+            raise TypeError("fixture must contain a 'tools' array")
         self._tools: list[dict[str, Any]] = tools
 
     async def connect(self) -> None:
