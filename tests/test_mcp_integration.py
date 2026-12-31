@@ -21,6 +21,6 @@ def test_local_mcp_stdio_tool_discovery() -> None:
 
     report = asyncio.run(run_scenario(scenario, adapter))
 
-    assert report.status == "passed"
+    assert report.status == "passed", report.model_dump_json(indent=2)
     names = {tool["name"] for tool in report.steps[0].observed["tools"]}
     assert names == {"search_docs", "get_status"}

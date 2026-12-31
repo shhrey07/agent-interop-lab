@@ -15,7 +15,8 @@ async def run_scenario(
     results: list[StepResult] = []
     connected = False
     try:
-        await asyncio.wait_for(adapter.connect(), timeout=timeout_seconds)
+        async with asyncio.timeout(timeout_seconds):
+            await adapter.connect()
         connected = True
     except TimeoutError:
         results.append(
@@ -42,9 +43,8 @@ async def run_scenario(
         try:
             for index, step in enumerate(scenario.steps):
                 try:
-                    tools = await asyncio.wait_for(
-                        adapter.list_tools(), timeout=timeout_seconds
-                    )
+                    async with asyncio.timeout(timeout_seconds):
+                        tools = await adapter.list_tools()
                 except TimeoutError:
                     results.append(
                         StepResult(
@@ -90,7 +90,8 @@ async def run_scenario(
                 )
         finally:
             try:
-                await asyncio.wait_for(adapter.close(), timeout=timeout_seconds)
+                async with asyncio.timeout(timeout_seconds):
+                    await adapter.close()
             except TimeoutError:
                 results.append(
                     StepResult(
