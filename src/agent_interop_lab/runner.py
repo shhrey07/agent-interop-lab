@@ -112,6 +112,17 @@ async def run_scenario(
                         message=f"adapter shutdown failed ({type(exc).__name__})",
                     )
                 )
+            else:
+                # Record successful close
+                results.append(
+                    StepResult(
+                        index=len(scenario.steps),
+                        operation="close",
+                        status="passed",
+                        error_category=None,
+                        message="",
+                    )
+                )
 
     status = "passed" if all(result.status == "passed" for result in results) else "failed"
     return RunReport(
