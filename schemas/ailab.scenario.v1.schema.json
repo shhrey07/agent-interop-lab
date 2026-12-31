@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-interop-lab.dev/schemas/ailab.scenario.v1.schema.json",
+  "title": "Agent Interop Lab Scenario v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "protocol", "steps"],
+  "properties": {
+    "schema_version": {"const": "ailab.scenario.v1"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "protocol": {"enum": ["mock", "mcp"]},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "op": {"const": "list_tools"},
+        "expect": {"$ref": "#/$defs/listToolsExpectation"}
+      }
+    },
+    "listToolsExpectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_count": {"type": ["integer", "null"], "minimum": 0},
+        "exact_count": {"type": ["integer", "null"], "minimum": 0}
+      }
+    }
+  }
+}

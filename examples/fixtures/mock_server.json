@@ -1,0 +1,6 @@
+{
+  "tools": [
+    {"name": "search_docs", "description": "Search documentation", "inputSchema": {"type": "object"}},
+    {"name": "get_status", "description": "Get service status", "inputSchema": {"type": "object"}}
+  ]
+}
