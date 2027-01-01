@@ -77,7 +77,7 @@ def test_local_mcp_stdio_malformed_response() -> None:
     assert close_step.operation == "close"
 
 
-@pytest.mark.timeout(15)
+@pytest.mark.timeout(5)
 def test_local_mcp_stdio_timeout() -> None:
     """Test adapter handles server timeout."""
     scenario = Scenario(
@@ -89,9 +89,8 @@ def test_local_mcp_stdio_timeout() -> None:
     server = ROOT / "examples/servers/slow_mcp_server.py"
     adapter = McpStdioAdapter(sys.executable, [str(server)])
 
-    # Runner has a 10s default timeout; slow server sleeps 10s
-    # Pass a shorter timeout to trigger timeout behavior
-    report = asyncio.run(run_scenario(scenario, adapter, timeout_seconds=3.0))
+    # Runner timeout 2s; slow server sleeps 10s
+    report = asyncio.run(run_scenario(scenario, adapter, timeout_seconds=2.0))
 
     assert report.status == "failed"
     # Now includes close step even after timeout
