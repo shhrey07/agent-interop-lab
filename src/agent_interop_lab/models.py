@@ -19,7 +19,7 @@ class Scenario(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_version: Literal["ailab.scenario.v1"]
     name: str = Field(min_length=1, max_length=120)
-    protocol: Literal["mock", "mcp"]
+    protocol: Literal["mock", "mcp", "a2a"]
     steps: list[Step] = Field(min_length=1)
 
 class StepResult(BaseModel):

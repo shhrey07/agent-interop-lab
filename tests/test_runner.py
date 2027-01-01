@@ -25,10 +25,7 @@ def test_connection_failure_results_in_failed_report() -> None:
     scenario = Scenario(schema_version="ailab.scenario.v1", name="conn-fail", protocol="mock",
                         steps=[{"op": "list_tools", "expect": {"exact_count": 1}}])
     # MockAdapter with a fixture that raises on connect would need custom impl;
-    # we simulate by using a scenario with 0 steps after connect fails:
-    # Here we just verify the runner logic directly: if results list is empty -> failed.
-    from agent_interop_lab.runner import run_scenario
-    from agent_interop_lab.adapters.base import ProtocolAdapter
+    # We simulate a scenario with a connect-failing adapter.
 
     class FailingAdapter:
         protocol = "mock"
@@ -65,7 +62,8 @@ def test_close_failure_has_distinct_index() -> None:
     assert close_step.index == len(scenario.steps) + 1
 
 def test_mock_adapter_validates_fixture_tools() -> None:
-    import tempfile, json
+    import json
+    import tempfile
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
         json.dump({"tools": [{"name": "valid"}]}, f)
         f.flush()
